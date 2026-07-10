@@ -77,17 +77,6 @@
   .card .en{font-size:12px;color:#9AAAC2;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 
   /* ABOUT */
-  .about{background:var(--bg)}
-  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-  .culture{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
-  .culture .c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
-  .culture .c b{color:var(--blue);font-size:17px}
-  .culture .c p{font-size:13.5px;color:var(--muted);margin-top:6px}
-  .panel{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:34px;box-shadow:var(--shadow)}
-  .panel h3{font-size:20px;margin-bottom:14px}
-  .panel ul{list-style:none;display:grid;gap:12px}
-  .panel li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#D7E6F8}
-  .panel li .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-top:9px;flex:0 0 auto}
 
   /* TIMELINE */
   .timeline{position:relative;margin-top:46px;padding-left:8px}
@@ -154,7 +143,7 @@
   @media(max-width:900px){
     .nav-links,.nav-cta .btn-outline{display:none}
     .hamburger{display:flex}
-    .about-grid,.g2,.g3,.as-grid,.steps,.stats-bar .wrap{grid-template-columns:1fr}
+    .g2,.g3,.as-grid,.steps,.stats-bar .wrap{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
     .stats-bar .wrap{grid-template-columns:1fr 1fr}
     .mobile-open .nav-links{display:flex;position:absolute;top:66px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 6vw;gap:14px;border-bottom:1px solid var(--line)}
@@ -168,7 +157,6 @@
   <div class="wrap nav">
     <a class="brand" href="#top"><img class="logo-img" src="logo.png" alt="海拔科技"></a>
     <nav class="nav-links">
-      <a href="#about">关于我们</a>
       <a href="#business">业务范围</a>
       <a href="#process">合作流程</a>
       <a href="#contact">联系我们</a>
@@ -203,39 +191,6 @@
   <svg class="mountain" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#FFFFFF" d="M0,64 L240,30 L420,72 L640,18 L860,66 L1080,28 L1280,70 L1440,40 L1440,120 L0,120 Z"></path>
   </svg>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="about">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Company Profile</div>
-      <h2 class="sec-title">关于海拔科技</h2>
-      <p class="sec-sub">海拔科技秉承「效率、质量、态度、团队」的企业文化，坚持「致力于创造有价值的产品」的企业宗旨，长期服务于新华书店集团、五新隧装、海南教育出版社、中南大学、中石化、钱江摩托、梦洁家纺等知名企事业单位及上市公司。</p>
-    </div>
-    <div class="about-grid" style="margin-top:40px">
-      <div class="reveal">
-        <h3 style="font-size:20px;margin-bottom:6px">企业宗旨</h3>
-        <p style="color:var(--muted)">致力于创造有价值的产品</p>
-        <div class="culture">
-          <div class="c"><b>效率</b><p>尽职尽责，高效执行，今日事今日毕</p></div>
-          <div class="c"><b>质量</b><p>品质赢得市场，细节决定成败</p></div>
-          <div class="c"><b>态度</b><p>态度是工作的基本底线</p></div>
-          <div class="c"><b>团队</b><p>团队协作包容，共同进步</p></div>
-        </div>
-        <p style="color:var(--muted);font-size:14.5px;margin-top:18px">海拔科技始终坚持以用户场景为导向，以产品体验为核心，以主流技术为载体，以售后服务为根本，帮助合作伙伴完成企业信息化建设，量身定制企业专属的「互联网+」。</p>
-      </div>
-      <div class="panel reveal">
-        <h3>我们是一支充满活力的团队</h3>
-        <ul>
-          <li><span class="dot"></span>精通底层架构设计、前端开发、后端开发、数据库设计</li>
-          <li><span class="dot"></span>涵盖 UI 设计、项目管理与网络安全</li>
-          <li><span class="dot"></span>以钻研精神与耐心服务，让客户获得低成本的技术服务</li>
-          <li><span class="dot"></span>坚持与客户一起思考，做有价值的产品创新</li>
-        </ul>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- BUSINESS -->
