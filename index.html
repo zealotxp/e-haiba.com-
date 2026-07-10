@@ -511,18 +511,20 @@
   });
 
   // phone consult modal
-  var modal=document.getElementById('phoneModal');
-  var navPhoneBtn=document.getElementById('navPhoneBtn');
-  function openModal(){modal.classList.add('open');modal.setAttribute('aria-hidden','false')}
-  function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
-  if(navPhoneBtn){
-    navPhoneBtn.addEventListener('click',function(e){
-      e.preventDefault();          // 不触发系统拨号，改为弹出弹窗
-      openModal();
-    });
-  }
-  modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeModal)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
+  document.addEventListener('DOMContentLoaded', function(){
+    var modal=document.getElementById('phoneModal');
+    var navPhoneBtn=document.getElementById('navPhoneBtn');
+    function openModal(){modal.classList.add('open');modal.setAttribute('aria-hidden','false')}
+    function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
+    if(navPhoneBtn){
+      navPhoneBtn.addEventListener('click',function(e){
+        e.preventDefault();          // 不触发系统拨号，改为弹出弹窗
+        openModal();
+      });
+    }
+    modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeModal)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
+  });
 </script>
 
 <!-- PHONE CONSULT MODAL -->
