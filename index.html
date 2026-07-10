@@ -108,11 +108,6 @@
 
   /* QUALIFICATIONS */
   .qual{background:var(--bg)}
-  .qual-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
-  .qual .q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;box-shadow:var(--shadow)}
-  .qual .q .badge{width:54px;height:54px;border-radius:14px;margin:0 auto 14px;background:linear-gradient(135deg,rgba(47,128,237,.12),rgba(34,211,238,.16));display:grid;place-items:center;font-size:24px}
-  .qual .q h4{font-size:15.5px}
-  .qual .q p{font-size:12.5px;color:var(--muted);margin-top:4px}
 
   /* AFTER-SALES */
   .as-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
@@ -158,7 +153,7 @@
   @media(max-width:900px){
     .nav-links,.nav-cta .btn-outline{display:none}
     .hamburger{display:flex}
-    .about-grid,.g2,.g3,.qual-grid,.as-grid,.steps,.stats-bar .wrap{grid-template-columns:1fr}
+    .about-grid,.g2,.g3,.as-grid,.steps,.stats-bar .wrap{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
     .stats-bar .wrap{grid-template-columns:1fr 1fr}
     .mobile-open .nav-links{display:flex;position:absolute;top:66px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 6vw;gap:14px;border-bottom:1px solid var(--line)}
@@ -300,22 +295,6 @@
       <div class="step reveal"><div class="no">06</div><h4>软件测试</h4><p>单元测试、功能测试、兼容测试。</p></div>
       <div class="step reveal"><div class="no">07</div><h4>验收交付</h4><p>反馈修改确认，交付物移交。</p></div>
       <div class="step reveal"><div class="no">08</div><h4>部署上线</h4><p>正式环境迁移，正式上线运营。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- QUALIFICATIONS -->
-<section class="qual">
-  <div class="wrap">
-    <div class="reveal center">
-      <div class="eyebrow">Honorary Qualification</div>
-      <h2 class="sec-title">荣誉资质</h2>
-    </div>
-    <div class="qual-grid">
-      <div class="q reveal"><div class="badge">🏅</div><h4>国家高新技术企业</h4><p>证书编号 GR202243001364</p></div>
-      <div class="q reveal"><div class="badge">📜</div><h4>国家双软认证企业</h4><p>软件企业 / 软件产品证书</p></div>
-      <div class="q reveal"><div class="badge">⭐</div><h4>3A 级信用企业</h4><p>企业信用等级认证</p></div>
-      <div class="q reveal"><div class="badge">💾</div><h4>10+ 软件著作权</h4><p>中华人民共和国国家版权局登记</p></div>
     </div>
   </div>
 </section>
