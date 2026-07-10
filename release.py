@@ -32,11 +32,16 @@ def update_changelog(ver, desc):
     date = datetime.date.today().isoformat()
     block = f"## v{ver[0]}.{ver[1]}.{ver[2]} - {date}\n\n- {desc}\n\n"
     content = open(CHANGELOG, encoding="utf-8").read()
-    if content.startswith("# "):
-        head, rest = content.split("\n", 1)
-        new = head + "\n\n" + block + rest
+    # 把新版本块插入到第一个版本标题之前，保持顶部说明文字在最上面
+    idx = content.find("\n## v")
+    if idx == -1:
+        if content.startswith("# "):
+            head, rest = content.split("\n", 1)
+            new = head + "\n\n" + block + rest
+        else:
+            new = "# 更新记录 Changelog\n\n" + block + content
     else:
-        new = "# 更新记录 Changelog\n\n" + block + content
+        new = content[:idx + 1] + block + content[idx + 1:]
     open(CHANGELOG, "w", encoding="utf-8").write(new)
 
 
@@ -45,7 +50,14 @@ def git(args, use_token=False):
     if use_token and TOKEN:
         cmd += ["-c", f"url.https://{TOKEN}@github.com/.insteadOf=https://github.com/"]
     cmd += args
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd, check=True)
+    except subprocess.CalledProcessError as e:
+        if args[0] == "push":
+            print(f"[release] 推送失败：{e}", file=sys.stderr)
+            print("[release] 提示：请检查 GH_TOKEN 是否有效，或直接在 GitHub 重新生成 Personal Access Token 后重试。", file=sys.stderr)
+            print("[release] 本地 commit 与 tag 已保留，拿到新 token 后可单独执行：git push origin main <tag>", file=sys.stderr)
+        raise
 
 
 def main():
