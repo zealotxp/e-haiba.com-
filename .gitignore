@@ -1,0 +1,10 @@
+# 本地构建/中间产物，不纳入网站仓库
+_pdf_pages/
+extract_ocr.py
+ocr_all.txt
+.workbuddy/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+*.log
