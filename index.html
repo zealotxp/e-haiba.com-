@@ -146,6 +146,24 @@
   .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
 
+  /* PHONE MODAL */
+  .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-mask{position:absolute;inset:0;background:rgba(8,24,46,.55);backdrop-filter:blur(3px)}
+  .modal-box{position:relative;z-index:1;width:min(560px,94vw);background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(11,31,58,.35);padding:30px 28px 28px;animation:pop .28s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .modal-close{position:absolute;top:14px;right:16px;width:34px;height:34px;border:0;background:#F1F5FA;color:var(--muted);border-radius:50%;font-size:20px;line-height:1;cursor:pointer;transition:.2s}
+  .modal-close:hover{background:#E2EAF4;color:var(--navy)}
+  .modal-title{font-size:22px;font-weight:800;color:var(--navy);text-align:center}
+  .modal-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-top:6px}
+  .modal-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .pcard{background:linear-gradient(160deg,#F7FAFE,#EEF4FC);border:1px solid var(--line);border-radius:16px;padding:20px 16px;text-align:center}
+  .pcard .pname{font-size:16px;font-weight:800;color:var(--navy)}
+  .pcard .ptel{display:inline-block;margin-top:6px;color:var(--blue);font-weight:700;font-size:15px;text-decoration:none}
+  .pcard .pqr{width:150px;height:150px;margin:14px auto 0;display:block;border-radius:10px;background:#fff;padding:6px;box-shadow:0 6px 16px rgba(16,38,74,.10)}
+  .pcard .pqr-tip{font-size:12px;color:var(--muted);margin-top:8px}
+  @media(max-width:520px){.modal-cards{grid-template-columns:1fr}}
+
   @media(max-width:900px){
     .nav-links,.nav-cta .btn-outline{display:none}
     .hamburger{display:flex}
@@ -172,7 +190,7 @@
     </nav>
     <div class="nav-cta">
       <a class="btn btn-outline" href="https://www.ehaiba.com" target="_blank" rel="noopener">官网</a>
-      <a class="btn btn-primary" href="tel:0731-84171700">电话咨询</a>
+      <a class="btn btn-primary" href="tel:0731-84171700" id="navPhoneBtn">电话咨询</a>
       <button class="hamburger" id="ham" aria-label="菜单"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -491,6 +509,45 @@
     document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('active')});
     b.classList.add('active');render(b.dataset.cat);
   });
+
+  // phone consult modal
+  var modal=document.getElementById('phoneModal');
+  var navPhoneBtn=document.getElementById('navPhoneBtn');
+  function openModal(){modal.classList.add('open');modal.setAttribute('aria-hidden','false')}
+  function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
+  if(navPhoneBtn){
+    navPhoneBtn.addEventListener('click',function(e){
+      e.preventDefault();          // 不触发系统拨号，改为弹出弹窗
+      openModal();
+    });
+  }
+  modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeModal)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
 </script>
+
+<!-- PHONE CONSULT MODAL -->
+<div class="modal" id="phoneModal" aria-hidden="true">
+  <div class="modal-mask" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="电话咨询">
+    <button class="modal-close" data-close aria-label="关闭">×</button>
+    <h3 class="modal-title">电话咨询</h3>
+    <p class="modal-sub">扫码或拨打下方联系人，获取一对一专属服务</p>
+    <div class="modal-cards">
+      <div class="pcard">
+        <div class="pname">联系人一</div>
+        <a class="ptel" href="tel:0731-84171700">0731-84171700</a>
+        <img class="pqr" src="qr1.png" alt="联系人一 二维码">
+        <div class="pqr-tip">长按识别 / 扫码联系</div>
+      </div>
+      <div class="pcard">
+        <div class="pname">联系人二</div>
+        <a class="ptel" href="tel:13800000000">138 0000 0000</a>
+        <img class="pqr" src="qr2.png" alt="联系人二 二维码">
+        <div class="pqr-tip">长按识别 / 扫码联系</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
